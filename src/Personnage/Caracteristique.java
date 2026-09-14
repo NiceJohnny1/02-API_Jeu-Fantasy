@@ -1,8 +1,8 @@
 package Personnage;
 
 public abstract class Caracteristique {
-    private int IdCaracteristique;
-    private String nom;
+    private static int IdCaracteristique;
+    private static String nom;
     private int valeur;
     private int modificateur;
 
@@ -34,19 +34,19 @@ public abstract class Caracteristique {
         this.modificateur = (int) Math.floor((valeur - 10) / 2.0);
     }
 
-    public int getIdCaracteristique() {
+    public static int getIdCaracteristique() {
         return IdCaracteristique;
     }
 
-    public String getNom() {
+    public static String getNom() {
         return nom;
     }
 
-    public int getValeur() {
+    public final int getValeur() {
         return valeur;
     }
 
-    public int getModificateur() {
+    public final int getModificateur() {
         return modificateur;
     }
 }

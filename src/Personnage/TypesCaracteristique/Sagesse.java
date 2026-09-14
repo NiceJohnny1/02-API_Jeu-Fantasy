@@ -4,8 +4,8 @@ import Personnage.Caracteristique;
 import Personnage.Espece;
 
 public class Sagesse extends Caracteristique {
-    private int IdCaracteristique = 4;
-    private String nom = "Sagesse";
+    private static final int IdCaracteristique = 4;
+    private static final String nom = "Sagesse";
 
     public Sagesse(int valeur, Espece espece) {
         super(valeur, espece);
