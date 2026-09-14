@@ -17,8 +17,7 @@ public abstract class Caracteristique {
         }
 
         if (espece != null) {
-            // À implémenter après l'implémentation des espèces
-            // valeur += espece.bonus(nom);
+            valeur += espece.getBonusCarateristique(nom);
 
             if (valeur < 3 || valeur > 20) {
                 // envoyer erreur personnalisée
