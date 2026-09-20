@@ -1,16 +1,21 @@
 package Personnage;
 
 public abstract class Caracteristique {
-    private static int IdCaracteristique;
-    private static String nom;
+    private int IdCaracteristique;
+    private String nom;
     private int valeur;
     private int modificateur;
 
-    public Caracteristique(int valeur) {
-        this(valeur, null);
+    public Caracteristique(int IdCaracteristique, String nom) {
+        this.IdCaracteristique = IdCaracteristique;
+        this.nom = nom;
     }
 
-    public Caracteristique(int valeur, Espece espece) {
+    public Caracteristique(int IdCaracteristique, String nom, int valeur) {
+        this(IdCaracteristique, nom, valeur, null);
+    }
+
+    public Caracteristique(int IdCaracteristique, String nom, int valeur, Espece espece) {
         if (valeur < 3 || valeur > 18) {
             // envoyer erreur personnalisée ?
             throw new IllegalArgumentException("Valeur de caractéristique invalide");
@@ -25,6 +30,8 @@ public abstract class Caracteristique {
             }
         }
 
+        this.IdCaracteristique = IdCaracteristique;
+        this.nom = nom;
         this.valeur = valeur;
         setModificateur();
     }
@@ -33,11 +40,11 @@ public abstract class Caracteristique {
         this.modificateur = (int) Math.floor((valeur - 10) / 2.0);
     }
 
-    public static int getIdCaracteristique() {
+    public final int getIdCaracteristique() {
         return IdCaracteristique;
     }
 
-    public static String getNom() {
+    public final String getNom() {
         return nom;
     }
 

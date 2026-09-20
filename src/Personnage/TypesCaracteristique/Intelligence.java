@@ -7,7 +7,11 @@ public class Intelligence extends Caracteristique {
     private static final int IdCaracteristique = 3;
     private static final String nom = "Intelligence";
 
+    public Intelligence() {
+        super(IdCaracteristique, nom);
+    }
+
     public Intelligence(int valeur, Espece espece) {
-        super(valeur, espece);
+        super(IdCaracteristique, nom, valeur, espece);
     }
 }

@@ -7,7 +7,11 @@ public class Force extends Caracteristique {
     private static final int IdCaracteristique = 0;
     private static final String nom = "Force";
 
+    public Force() {
+        super(IdCaracteristique, nom);
+    }
+
     public Force(int valeur, Espece espece) {
-        super(valeur, espece);
+        super(IdCaracteristique, nom, valeur, espece);
     }
 }
