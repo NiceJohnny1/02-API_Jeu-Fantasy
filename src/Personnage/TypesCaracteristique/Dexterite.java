@@ -4,14 +4,14 @@ import Personnage.Caracteristique;
 import Personnage.Espece;
 
 public class Dexterite extends Caracteristique {
-    private static final int IdCaracteristique = 1;
-    private static final String nom = "Dextérité";
+    private static final int ID_CARACTERISTIQUE = 1;
+    private static final String NOM = "Dextérité";
 
     public Dexterite() {
-        super(IdCaracteristique, nom);
+        super(ID_CARACTERISTIQUE, NOM);
     }
 
     public Dexterite(int valeur, Espece espece) {
-        super(IdCaracteristique, nom, valeur, espece);
+        super(ID_CARACTERISTIQUE, NOM, valeur, espece);
     }
 }

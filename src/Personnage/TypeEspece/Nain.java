@@ -3,16 +3,16 @@ package Personnage.TypeEspece;
 import Personnage.Espece;
 
 public class Nain extends Espece {
-    private static final int IdEspece = 2;
-    private static final String nom = "Nain";
-    private static final int bonusForce = 1;
-    private static final int bonusDexterite = 0;
-    private static final int bonusConstitution = 2;
-    private static final int bonusIntelligence = 0;
-    private static final int bonusSagesse = 0;
-    private static final int bonusCharisme = 0;
+    private static final int ID_ESPECE = 2;
+    private static final String NOM = "Nain";
+    private static final int BONUS_FORCE = 1;
+    private static final int BONUS_DEXTERITE = 0;
+    private static final int BONUS_CONSTITUTION = 2;
+    private static final int BONUS_INTELLIGENCE = 0;
+    private static final int BONUS_SAGESSE = 0;
+    private static final int BONUS_CHARISME = 0;
 
     public Nain() {
-        super(IdEspece, nom, bonusForce, bonusDexterite, bonusConstitution, bonusIntelligence, bonusSagesse, bonusCharisme);
+        super(ID_ESPECE, NOM, BONUS_FORCE, BONUS_DEXTERITE, BONUS_CONSTITUTION, BONUS_INTELLIGENCE, BONUS_SAGESSE, BONUS_CHARISME);
     }
 }

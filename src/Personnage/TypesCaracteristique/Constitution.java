@@ -4,14 +4,14 @@ import Personnage.Caracteristique;
 import Personnage.Espece;
 
 public class Constitution extends Caracteristique {
-    private static final int IdCaracteristique = 2;
-    private static final String nom = "Constitution";
+    private static final int ID_CARACTERISTIQUE = 2;
+    private static final String NOM = "Constitution";
 
     public Constitution() {
-        super(IdCaracteristique, nom);
+        super(ID_CARACTERISTIQUE, NOM);
     }
 
     public Constitution(int valeur, Espece espece) {
-        super(IdCaracteristique, nom, valeur, espece);
+        super(ID_CARACTERISTIQUE, NOM, valeur, espece);
     }
 }

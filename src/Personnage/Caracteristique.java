@@ -11,10 +11,6 @@ public abstract class Caracteristique {
         this.nom = nom;
     }
 
-    public Caracteristique(int IdCaracteristique, String nom, int valeur) {
-        this(IdCaracteristique, nom, valeur, null);
-    }
-
     public Caracteristique(int IdCaracteristique, String nom, int valeur, Espece espece) {
         if (valeur < 3 || valeur > 18) {
             // envoyer erreur personnalisée ?
