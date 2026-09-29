@@ -10,7 +10,7 @@ public class Dague {
         this.Degats = "1d4";
         this.Caracteristique = "Dexterite";
         this.TypeArme = "ArmeDeMelee";
-        this.ArmePossedeParJoueur = false;
+        this.ArmePossedeParJoueur = (Boolean) false;
     }
 
     public String getDegats() {

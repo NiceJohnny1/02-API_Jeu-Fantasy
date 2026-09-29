@@ -10,7 +10,7 @@ public class Baton {
         this.Degats = "1d6";
         this.Caracteristique = "Force";
         this.TypeArme = "ArmeDeMelee";
-        this.ArmePossedeParJoueur = false;
+        this.ArmePossedeParJoueur = (Boolean) false;
     }
 
     public String getDegats() {

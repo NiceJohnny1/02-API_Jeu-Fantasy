@@ -9,7 +9,7 @@ package Items.TypeArme;
          Degats = "1d8";
          Caracteristique = "Dexterite";
          TypeArme = "ArmeADistance";
-         ArmePossedeParJoueur = true;
+         ArmePossedeParJoueur = (Boolean) true;
      }
 
 

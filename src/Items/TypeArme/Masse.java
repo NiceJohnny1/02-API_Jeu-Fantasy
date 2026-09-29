@@ -10,7 +10,7 @@ public class Masse {
         this.Degats = "1d6";
         this.caracteristique = "Force";
         this.TypeArme = "ArmeDeMelee";
-        this.ArmePossedeParJoueur = false;
+        this.ArmePossedeParJoueur = (Boolean) false;
     }
 
     public String getDegats() {

@@ -10,7 +10,7 @@ public class EpeeLongue {
         this.Degats = "1d8";
         this.Caracteristique = "Force";
         this.TypeArme = "ArmeDeMelee";
-        this.ArmePossedeParJoueur = false;
+        this.ArmePossedeParJoueur = (Boolean) false;
     }
 
     public String getDegats() {
