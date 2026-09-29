@@ -9,12 +9,14 @@ public class Mage {
     private static int pMagie;
     private static String aptDominant;
     private static List<String> equipementPermit;
+    private static List<String> equipementInitial;
 
     public Mage(){
         this.pvBase = 6;
         this.pMagie = 10;
-        this.aptDominant = "Intelligence";
-        this.equipementPermit = List.of("Baton", "Dague", "armureLourde");
+        this.aptDominant = "intelligence";
+        this.equipementPermit = List.of("baton", "dague");
+        this.equipementInitial = List.of("baton");
     }
 
     public int getPvBase(){
@@ -31,5 +33,8 @@ public class Mage {
 
     public List<String> getEquipementPermit(){
         return equipementPermit;
+    }
+    public static List<String> getEquipementInitial() {
+        return equipementInitial;
     }
 }

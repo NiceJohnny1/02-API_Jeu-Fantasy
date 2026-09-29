@@ -9,12 +9,14 @@ public class Rodeur {
     private static int pMagie;
     private static String aptDominant;
     private static List<String> equipementPermit;
+    private static List<String> equipementInitial;
 
     public Rodeur(){
         this.pvBase = 10;
         this.pMagie =   0;
-        this.aptDominant = "Dexterite";
-        this.equipementPermit = List.of("Arc", "armureCuir");
+        this.aptDominant = "dexterite";
+        this.equipementPermit = List.of("arc", "armureCuir");
+        this.equipementInitial = List.of("arc", "armureCuir");
     }
 
     public int getPvBase(){
@@ -31,5 +33,9 @@ public class Rodeur {
 
     public List<String> getEquipementPermit(){
         return equipementPermit;
+    }
+
+    public static List<String> getEquipementInitial() {
+        return equipementInitial;
     }
 }

@@ -9,12 +9,14 @@ public class Guerrier {
     private static int pMagie;
     private static String aptDominant;
     private static List<String> equipementPermit;
+    private static List<String> equipementInitial;
 
     public Guerrier(){
         this.pvBase = 12;
         this.pMagie = 0;
-        this.aptDominant = "Force";
+        this.aptDominant = "force";
         this.equipementPermit = List.of("melee", "armureLegere", "armureLourde");
+        this.equipementInitial = List.of("epeeLongue", "armureMailles");
     }
 
     public int getPvBase(){
@@ -31,5 +33,8 @@ public class Guerrier {
 
     public List<String> getEquipementPermit(){
         return equipementPermit;
+    }
+    public static List<String> getEquipementInitial() {
+        return equipementInitial;
     }
 }
