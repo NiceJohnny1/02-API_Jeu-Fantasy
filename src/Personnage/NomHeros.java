@@ -1,57 +1,58 @@
 package Personnage;
 
+import java.util.Objects;
+
 public class NomHeros {
-    // Tests à faire
-    private String nom;
-    private int longueur;
-    private static final String CARACTERES_AUTORISES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
 
-    public NomHeros(String nomHeros) {
-        if (nomHeros.length() < 2 || nomHeros.length() > 30) {
-            // envoyer erreur personnalisée ?
-            throw new IllegalArgumentException("Longueur du nom de héros invalide");
+    private static final int LONGUEUR_MIN = 2;
+    private static final int LONGUEUR_MAX = 30;
+
+    private final String nom;
+
+    public NomHeros(String nom) {
+
+        if (nom == null) {
+            throw new IllegalArgumentException("Le nom du héros est obligatoire.");
         }
 
-        if (nomPossedeSeulementCaracteresAutorises(nomHeros)) {
-            // envoyer erreur personnalisée ?
-            throw new IllegalArgumentException("Caractères invalides dans le nom de héros");
+        if (nom.length() < LONGUEUR_MIN || nom.length() > LONGUEUR_MAX) {
+            throw new IllegalArgumentException(
+                "Le nom du héros doit contenir entre " + LONGUEUR_MIN
+                + " et " + LONGUEUR_MAX + " caractères.");
         }
 
-        if (nomHeros.startsWith(" ") || nomHeros.endsWith(" ")) {
-            // envoyer erreur personnalisée ?
-            throw new IllegalArgumentException("Espace invalide au début ou à la fin du nom de héros");
+        if (nom.startsWith(" ") || nom.endsWith(" ")) {
+            throw new IllegalArgumentException(
+                "Le nom du héros ne peut pas commencer ou finir par un espace.");
         }
 
-        this.nom = nomHeros;
-        this.longueur = nomHeros.length();
+        // Attention: accents refusés
+        if (!nom.matches("[a-zA-Z ]+")) {
+            throw new IllegalArgumentException(
+                "Le nom du héros ne peut contenir que des lettres et des espaces.");
+        }
+
+        this.nom = nom;
     }
 
-    private boolean nomPossedeSeulementCaracteresAutorises(String nomHeros) {
-        String nomHerosToutMajuscule = nomHeros.toUpperCase();
-
-        for (int i = 0; i < nomHerosToutMajuscule.length(); i++) {
-            boolean estCaractereAutorise = false;
-
-            for (int j = 0; j < CARACTERES_AUTORISES.length(); j++) {
-                if (nomHerosToutMajuscule.charAt(i) == CARACTERES_AUTORISES.charAt(j)) {
-                    estCaractereAutorise = true;
-                    break;
-                }
-            }
-
-            if (!estCaractereAutorise) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public String getNom() {
+    public String valeur() {
         return nom;
     }
 
-    public int getLongueur() {
-        return longueur;
+    @Override
+    public boolean equals(Object autre) {
+        if (this == autre) return true;
+        if (!(autre instanceof NomHeros)) return false;
+        return this.nom.equalsIgnoreCase(((NomHeros) autre).nom);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nom.toLowerCase());
+    }
+
+    @Override
+    public String toString() {
+        return nom;
     }
 }
