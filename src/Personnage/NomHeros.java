@@ -2,10 +2,6 @@ package Personnage;
 
 import java.util.Objects;
 
-/**
- * Nom d'un héros. Un NomHeros qui existe est forcément valide.
- * L'unicité dans le système n'est PAS vérifiée ici : elle appartient au registre des héros.
- */
 public class NomHeros {
 
     private static final int LONGUEUR_MIN = 2;
@@ -14,8 +10,6 @@ public class NomHeros {
     private final String nom;
 
     public NomHeros(String nom) {
-        // Garde-fous en séquence. L'ordre compte :
-        // null d'abord, puis longueur, puis les règles sur les caractères.
 
         if (nom == null) {
             throw new IllegalArgumentException("Le nom du héros est obligatoire.");
@@ -32,14 +26,12 @@ public class NomHeros {
                 "Le nom du héros ne peut pas commencer ou finir par un espace.");
         }
 
-        // Espace accepté ("Jean Pierre" est valide).
-        // Accents refusés : décision à confirmer avec le client.
+        // Attention: accents refusés
         if (!nom.matches("[a-zA-Z ]+")) {
             throw new IllegalArgumentException(
                 "Le nom du héros ne peut contenir que des lettres et des espaces.");
         }
 
-        // Assignation en dernier : toutes les règles sont respectées.
         this.nom = nom;
     }
 
@@ -47,8 +39,6 @@ public class NomHeros {
         return nom;
     }
 
-    // Insensible à la casse : "Thorin" et "thorin" sont le même nom.
-    // Interprétation de "unique dans tout le système", à confirmer avec le client.
     @Override
     public boolean equals(Object autre) {
         if (this == autre) return true;
@@ -56,7 +46,6 @@ public class NomHeros {
         return this.nom.equalsIgnoreCase(((NomHeros) autre).nom);
     }
 
-    // Normalise la casse aussi, sinon le contrat equals/hashCode serait violé.
     @Override
     public int hashCode() {
         return Objects.hash(nom.toLowerCase());
