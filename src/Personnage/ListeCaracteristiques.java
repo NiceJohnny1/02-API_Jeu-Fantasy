@@ -21,7 +21,7 @@ public class ListeCaracteristiques {
             }
 
             if (espece != null) {
-                valeur += espece.getBonusCarateristique(c.getNom());
+                valeur += espece.getBonusCarateristique(c);
 
                 if (valeur < 3 || valeur > 20) {
                     // envoyer erreur personnalisée

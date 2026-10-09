@@ -1,7 +1,5 @@
 package Personnage;
 
-import Personnage.TypesCaracteristique.Constitution;
-
 import java.util.HashMap;
 
 public class Niveau {
@@ -10,9 +8,9 @@ public class Niveau {
     private HashMap<Integer, Integer> experienceRequisPourNiveau;
     // private final Vie vieHeros;
     // private final ClasseHeros classeHeros;
-    private final Constitution constitutionHeros;
+    private final ListeCaracteristiques caracteristiquesHeros;
 
-    public Niveau(/*ClasseHeros classeHeros, Vie vie, */Constitution caracteristiqueConstitution) {
+    public Niveau(/*ClasseHeros classeHeros, Vie vie, */ListeCaracteristiques caracteristiquesHeros) {
         pointsExperience = 0;
         niveauActuel = 1;
 
@@ -25,7 +23,7 @@ public class Niveau {
 
         // this.classeHeros = classeHeros;
         // vieHeros = vie;
-        constitutionHeros = caracteristiqueConstitution;
+        this.caracteristiquesHeros = caracteristiquesHeros;
     }
 
     public final void gagneExperience(int montantPointsExperience) {
@@ -54,7 +52,7 @@ public class Niveau {
 
         pointsExperience -= experienceRequisPourNiveau.get(niveauActuel);
 
-        // vieHeros.augmentationVieMax(Math.max(1, classeHeros.getPointsVieBase / 2 + constitutionHeros.getModificateur()));
+        // vieHeros.augmentationVieMax(Math.max(1, classeHeros.getPointsVieBase / 2 + caracteristiquesHeros.getModificateur(Caracteristique.CONSTITUTION)));
     }
 
     public final int getPointsExperience() {
