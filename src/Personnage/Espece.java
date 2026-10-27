@@ -1,25 +1,23 @@
 package Personnage;
 
-import Personnage.TypesCaracteristique.*;
-
 import java.util.HashMap;
 
 public abstract class Espece {
     private int IdEspece;
     private String nom;
-    private HashMap<String, Integer> mapBonusCaracteristiques;
+    private HashMap<Caracteristique, Integer> mapBonusCaracteristiques;
 
     public Espece(int IdEspece, String nom, int bonusForce, int bonusDexterite, int bonusConstitution, int bonusIntelligence, int bonusSagesse, int bonusCharisme) {
         this.IdEspece = IdEspece;
         this.nom = nom;
         this.mapBonusCaracteristiques = new HashMap<>();
 
-        mapBonusCaracteristiques.put(new Force().getNom(), bonusForce);
-        mapBonusCaracteristiques.put(new Dexterite().getNom(), bonusDexterite);
-        mapBonusCaracteristiques.put(new Constitution().getNom(), bonusConstitution);
-        mapBonusCaracteristiques.put(new Intelligence().getNom(), bonusIntelligence);
-        mapBonusCaracteristiques.put(new Sagesse().getNom(), bonusSagesse);
-        mapBonusCaracteristiques.put(new Charisme().getNom(), bonusCharisme);
+        mapBonusCaracteristiques.put(Caracteristique.FORCE, bonusForce);
+        mapBonusCaracteristiques.put(Caracteristique.DEXTERITE, bonusDexterite);
+        mapBonusCaracteristiques.put(Caracteristique.CONSTITUTION, bonusConstitution);
+        mapBonusCaracteristiques.put(Caracteristique.INTELLIGENCE, bonusIntelligence);
+        mapBonusCaracteristiques.put(Caracteristique.SAGESSE, bonusSagesse);
+        mapBonusCaracteristiques.put(Caracteristique.CHARISME, bonusCharisme);
     }
 
     public final int getIdEspece() {
@@ -30,12 +28,12 @@ public abstract class Espece {
         return nom;
     }
 
-    public final int getBonusCarateristique(String nomCaracteristique) {
-        if (!mapBonusCaracteristiques.containsKey(nomCaracteristique)) {
+    public final int getBonusCarateristique(Caracteristique caracteristique) {
+        if (!mapBonusCaracteristiques.containsKey(caracteristique)) {
             // envoyer erreur personnalisée ?
-            throw new IllegalArgumentException("Nom de caractéristique invalide");
+            throw new IllegalArgumentException("Caractéristique invalide");
         }
 
-        return mapBonusCaracteristiques.get(nomCaracteristique);
+        return mapBonusCaracteristiques.get(caracteristique);
     }
 }
