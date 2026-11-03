@@ -2,8 +2,6 @@ package config;
 
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.ServerProperties;
-import restalo.reservation.ReservationInstaller;
-import restalo.restaurant.RestaurantInstaller;
 
 public final class ApplicationContext {
 
