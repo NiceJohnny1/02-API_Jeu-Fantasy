@@ -7,6 +7,7 @@ public class Lobby {
     private IdLobby id;
     private EtatsLobby etat;
     private ArrayList<JoueurDansLobby> listeJoueurs;
+    private static final int MAX_JOUEURS_POSSIBLES = 4;
 
     public Lobby(IdLobby id, EtatsLobby etat, ArrayList<JoueurDansLobby> listeJoueurs) {
         this.id = id;
@@ -30,5 +31,9 @@ public class Lobby {
 
     public List<JoueurDansLobby> getListeJoueurs() {
         return List.copyOf(listeJoueurs);
+    }
+
+    public int getAvalaibleSeats() {
+        return MAX_JOUEURS_POSSIBLES - listeJoueurs.size();
     }
 }
