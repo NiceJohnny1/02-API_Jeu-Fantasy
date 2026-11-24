@@ -1,4 +1,4 @@
-package Lobby.Exception;
+package Lobby.domain.Exception;
 
 public class IdHerosInvalideException extends HerosDeJoueurException {
     public IdHerosInvalideException() {

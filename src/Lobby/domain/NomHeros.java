@@ -1,4 +1,4 @@
-package Lobby;
+package Lobby.domain;
 
 import Lobby.Exception.NomHerosInvalideException;
 

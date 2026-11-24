@@ -1,4 +1,4 @@
-package Lobby.Exception;
+package Lobby.domain.Exception;
 
 public abstract class JoueurDansLobbyException extends RuntimeException {
     public JoueurDansLobbyException() {

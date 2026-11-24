@@ -1,4 +1,4 @@
-package Lobby.Exception;
+package Lobby.domain.Exception;
 
 public class PseudonymeJoueurInvalideException extends JoueurDansLobbyException {
     public PseudonymeJoueurInvalideException() {

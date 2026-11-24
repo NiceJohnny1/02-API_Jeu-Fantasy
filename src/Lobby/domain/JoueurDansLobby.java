@@ -1,4 +1,4 @@
-package Lobby;
+package Lobby.domain;
 
 public class JoueurDansLobby {
     private IdJoueur id;
