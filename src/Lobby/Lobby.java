@@ -6,13 +6,11 @@ import java.util.List;
 public class Lobby {
     private IdLobby id;
     private EtatsLobby etat;
-    private IdJoueur idJoueurHote; // à remplacer par méthode fait sur la liste des joueurs
     private ArrayList<JoueurDansLobby> listeJoueurs;
 
-    public Lobby(IdLobby id, EtatsLobby etat, IdJoueur idJoueurHote, ArrayList<JoueurDansLobby> listeJoueurs) {
+    public Lobby(IdLobby id, EtatsLobby etat, ArrayList<JoueurDansLobby> listeJoueurs) {
         this.id = id;
         this.etat = etat;
-        this.idJoueurHote = idJoueurHote;
         this.listeJoueurs = listeJoueurs;
     }
 
@@ -25,7 +23,9 @@ public class Lobby {
     }
 
     public String getIdJoueurHote() {
-        return idJoueurHote.getId();
+        final int INDEX_PREMIER_JOUEUR = 1;
+
+        return listeJoueurs.get(INDEX_PREMIER_JOUEUR);
     }
 
     public List<JoueurDansLobby> getListeJoueurs() {
