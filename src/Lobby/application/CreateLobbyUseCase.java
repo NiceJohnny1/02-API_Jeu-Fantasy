@@ -3,7 +3,6 @@ package Lobby.application;
 import Lobby.domain.*;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 public class CreateLobbyUseCase {
@@ -21,19 +20,19 @@ public class CreateLobbyUseCase {
     }
 
     public LobbyOutput execute(CreateLobbyCommand command) {
-
-        HerosDeJoueur herosDeJoueurHote = herosGateway.fetchById(new IdHeros(command.getIdHeros));
+        HerosDeJoueur herosDeJoueurHote = herosGateway.fetchById(new IdHeros(command.idHeros()));
 
         JoueurDansLobby joueurHote = new JoueurDansLobby(
-                new IdJoueur(command.getIdJoueurHote),
-                new PseudonymeJoueur(command.getPseudonymeJoueurHote),
+                new IdJoueur(command.idJoueurHote()),
+                new PseudonymeJoueur(command.pseudonymeJoueurHote()),
                 herosDeJoueurHote
         );
 
         Lobby lobby = new Lobby(
                 new IdLobby(),
                 EtatsLobby.OPEN,
-                new ArrayList<>(List.of(joueurHote))
+                new ArrayList<>(List.of(joueurHote)),
+                lobbyRepository
         );
 
         lobbyRepository.save(lobby);
