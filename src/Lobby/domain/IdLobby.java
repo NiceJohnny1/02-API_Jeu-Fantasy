@@ -1,18 +1,14 @@
 package Lobby.domain;
 
-public class IdLobby {
-    private String id;
-    private static int nextIntId = 0;
+import java.util.Objects;
+import java.util.UUID;
 
-    public IdLobby() {
-        this.id = "l-" + nextIntId++;
+public record IdLobby(String valeur) {
+    public IdLobby {
+        Objects.requireNonNull(valeur);
     }
 
-    public IdLobby(String id) {
-        this.id = id;
-    }
-
-    public String getId() {
-        return this.id;
+    public static IdLobby generer() {
+        return new IdLobby(UUID.randomUUID().toString());
     }
 }

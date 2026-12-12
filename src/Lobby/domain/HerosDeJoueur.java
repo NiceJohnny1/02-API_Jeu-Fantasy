@@ -9,11 +9,11 @@ public class HerosDeJoueur {
         this.nom = nom;
     }
 
-    public String getId() {
-        return this.id.getId();
+    public IdHeros getId() {
+        return this.id;
     }
 
-    public String getNom() {
-        return this.nom.getNom();
+    public NomHeros getNom() {
+        return this.nom;
     }
 }

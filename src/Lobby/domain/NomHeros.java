@@ -1,23 +1,15 @@
 package Lobby.domain;
 
-import Lobby.Exception.NomHerosInvalideException;
+import Lobby.domain.Exception.NomHerosInvalideException;
 
-public class NomHeros {
-    public String nom;
-
-    public NomHeros(String nom) {
-        if (nom == null) {
+public record NomHeros(String valeur) {
+    public NomHeros {
+        if (valeur == null) {
             throw NomHerosInvalideException.nomEstNul();
         }
 
-        if (nom.isBlank()) {
+        if (valeur.isBlank()) {
             throw NomHerosInvalideException.nomEstVide();
         }
-
-        this.nom = nom;
-    }
-
-    public String getNom() {
-        return this.nom;
     }
 }

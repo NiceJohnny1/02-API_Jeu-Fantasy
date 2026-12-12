@@ -1,23 +1,15 @@
 package Lobby.domain;
 
-import Lobby.Exception.IdJoueurInvalideException;
+import Lobby.domain.Exception.IdJoueurInvalideException;
 
-public class IdJoueur {
-    public String id;
-
-    public IdJoueur(String id) {
-        if (id == null) {
+public record IdJoueur(String valeur) {
+    public IdJoueur {
+        if (valeur == null) {
             throw IdJoueurInvalideException.idEstNul();
         }
 
-        if (id.isBlank()) {
+        if (valeur.isBlank()) {
             throw IdJoueurInvalideException.idEstVide();
         }
-
-        this.id = id;
-    }
-
-    public String getId() {
-        return this.id;
     }
 }

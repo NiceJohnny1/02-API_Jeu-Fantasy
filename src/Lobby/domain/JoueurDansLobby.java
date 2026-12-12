@@ -11,12 +11,12 @@ public class JoueurDansLobby {
         this.herosSelectionne = herosSelectionne;
     }
 
-    public String getId() {
-        return this.id.getId();
+    public IdJoueur getId() {
+        return this.id;
     }
 
-    public String getPseudonyme() {
-        return this.pseudonyme.getPseudonyme();
+    public PseudonymeJoueur getPseudonyme() {
+        return this.pseudonyme;
     }
 
     // Utiliser une méthode pour chaque attributs à la place d'une méthode pour le héros lui-même ?

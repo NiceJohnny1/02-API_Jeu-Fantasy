@@ -9,8 +9,8 @@ public class HerosDeJoueurOutputMapper {
         }
 
         return new HerosDeJoueurOutput(
-                heros.getId(),
-                heros.getNom()
+                heros.getId().valeur(),
+                heros.getNom().valeur()
         );
     }
 }

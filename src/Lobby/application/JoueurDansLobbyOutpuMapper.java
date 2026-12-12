@@ -7,8 +7,8 @@ public class JoueurDansLobbyOutpuMapper {
 
     public JoueurDansLobbyOutput toOutput(JoueurDansLobby joueur) {
         return new JoueurDansLobbyOutput(
-                joueur.getId(),
-                joueur.getPseudonyme(),
+                joueur.getId().valeur(),
+                joueur.getPseudonyme().valeur(),
                 herosMapper.toOutput(joueur.getHeros())
         );
     }

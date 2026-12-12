@@ -29,7 +29,7 @@ public class CreateLobbyUseCase {
         );
 
         Lobby lobby = new Lobby(
-                new IdLobby(),
+                IdLobby.generer(),
                 EtatsLobby.OPEN,
                 new ArrayList<>(List.of(joueurHote)),
                 lobbyRepository

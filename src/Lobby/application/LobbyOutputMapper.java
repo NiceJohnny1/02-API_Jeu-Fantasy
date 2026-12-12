@@ -17,9 +17,9 @@ public class LobbyOutputMapper {
         }
 
         return new LobbyOutput(
-                lobby.getId(),
-                lobby.getEtat(),
-                lobby.getIdJoueurHote(),
+                lobby.getId().valeur(),
+                lobby.getEtat().name(),
+                lobby.getIdJoueurHote().valeur(),
                 listeJoueurs,
                 lobby.getAvalaibleSeats()
         );
