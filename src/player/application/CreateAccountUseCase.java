@@ -5,7 +5,7 @@ import player.domain.PlayerId;
 import player.domain.PlayerRepository;
 
 public class CreateAccountUseCase {
-    private PlayerRepository repo;
+    private final PlayerRepository repo;
 
     public CreateAccountUseCase(PlayerRepository repo){
         this.repo = repo;

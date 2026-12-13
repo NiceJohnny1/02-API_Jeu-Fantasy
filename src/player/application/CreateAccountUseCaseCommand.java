@@ -5,7 +5,7 @@ import player.domain.MotDePasse;
 import player.domain.Pseudonyme;
 
 public class CreateAccountUseCaseCommand {
-    Email email;
+    final Email email;
     MotDePasse mdp;
     Pseudonyme pseudo;
 

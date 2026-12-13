@@ -5,10 +5,9 @@ import player.domain.Email;
 import player.domain.MotDePasse;
 import player.domain.Pseudonyme;
 
+import java.util.Objects;
+
 public class PlayerApiMapper {
-    PlayerApiMapper(){
-        // Classe utilitaire : pas d<instanciation
-    }
 
     public CreateAccountUseCaseCommand toCommand(CreatePlayerRequest request) {
         return new CreateAccountUseCaseCommand(
