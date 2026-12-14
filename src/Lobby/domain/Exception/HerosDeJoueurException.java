@@ -1,6 +1,6 @@
 package Lobby.domain.Exception;
 
-public abstract class HerosDeJoueurException extends RuntimeException {
+public abstract class HerosDeJoueurException extends LobbyException {
     public HerosDeJoueurException() {
         this("Héros de joueur invalide");
     }
