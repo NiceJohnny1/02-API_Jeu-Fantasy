@@ -1,18 +1,20 @@
 package Lobby.api;
 
-import Lobby.domain.Exception.JoueurDejaDansLobbyException;
+import Lobby.domain.Exception.JoueurDejaDansAutreLobbyException;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
 
 @Provider
-public class JoueurDejaDansLobbyExceptionMapper implements ExceptionMapper<JoueurDejaDansLobbyException> {
+public class JoueurDejaDansLobbyExceptionMapper implements ExceptionMapper<JoueurDejaDansAutreLobbyException> {
+    private static final int ALREADY_IN_LOBBY = 409;
+
     @Override
-    public Response toResponse(JoueurDejaDansLobbyException exception) {
-        return Response.status(CodesErreursApi.ALREADY_IN_LOBBY.getNumero())
+    public Response toResponse(JoueurDejaDansAutreLobbyException exception) {
+        return Response.status(ALREADY_IN_LOBBY)
                 .type(MediaType.TEXT_PLAIN)
-                .entity(new ExceptionOutput(CodesErreursApi.ALREADY_IN_LOBBY.name(), exception.getMessage()))
+                .entity(exception.getMessage())
                 .build();
     }
 }

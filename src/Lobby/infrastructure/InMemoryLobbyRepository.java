@@ -1,6 +1,8 @@
 package Lobby.infrastructure;
 
+import Lobby.domain.Exception.LobbyIntrouvableException;
 import Lobby.domain.IdJoueur;
+import Lobby.domain.IdLobby;
 import Lobby.domain.Lobby;
 import Lobby.domain.LobbyRepository;
 
@@ -23,6 +25,17 @@ public class InMemoryLobbyRepository implements LobbyRepository {
         LobbyPersistenceModel model = persistenceMapper.toPersistence(lobby);
 
         lobbys.put(model.id(), model);
+    }
+
+    @Override
+    public Lobby fetchById(IdLobby idLobby) {
+        LobbyPersistenceModel model = lobbys.get(idLobby.valeur());
+
+        if (model == null) {
+            throw new LobbyIntrouvableException(idLobby);
+        }
+
+        return persistenceMapper.toDomain(model);
     }
 
     @Override

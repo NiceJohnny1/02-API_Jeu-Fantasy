@@ -23,4 +23,14 @@ public class JoueurDansLobby {
     public HerosDeJoueur getHeros() {
         return herosSelectionne;
     }
+
+    @Override
+    public boolean equals(Object autre) {
+        return autre instanceof JoueurDansLobby joueur && id.equals(joueur.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }

@@ -1,7 +1,7 @@
 package Lobby.application;
 
 import Lobby.domain.*;
-import Lobby.domain.Exception.JoueurDejaDansLobbyException;
+import Lobby.domain.Exception.JoueurDejaDansAutreLobbyException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,14 +18,16 @@ public class CreateLobbyUseCase {
     }
 
     public LobbyOutput execute(CreateLobbyCommand command) {
-        List<Lobby> lobbysJoueur = lobbyRepository.fetchByIdJoueurDansLobbys(new IdJoueur(command.idJoueurHote()));
+        IdJoueur idJoueurHote = new IdJoueur(command.idJoueurHote());
+
+        List<Lobby> lobbysJoueur = lobbyRepository.fetchByIdJoueurDansLobbys(idJoueurHote);
 
         if (!lobbysJoueur.isEmpty()) {
-            throw new JoueurDejaDansLobbyException("Un joueur est déjà membre d'un lobby");
+            throw new JoueurDejaDansAutreLobbyException(idJoueurHote);
         }
 
         JoueurDansLobby joueurHote = new JoueurDansLobby(
-                new IdJoueur(command.idJoueurHote()),
+                idJoueurHote,
                 new PseudonymeJoueur(command.pseudonymeJoueurHote()),
                 null
         );
