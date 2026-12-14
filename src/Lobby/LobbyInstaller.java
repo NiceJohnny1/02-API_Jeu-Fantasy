@@ -1,6 +1,6 @@
 package Lobby;
 
-import Lobby.api.JoueurDejaDansLobbyExceptionMapper;
+import Lobby.api.JoueurDejaDansAutreLobbyExceptionMapper;
 import Lobby.api.LobbyExceptionMapper;
 import Lobby.api.LobbyResource;
 import Lobby.application.CreateLobbyUseCase;
@@ -27,6 +27,6 @@ public class LobbyInstaller {
         resourceConfig.register(new LobbyResource(createLobbyUseCase, joinLobbyUseCase));
 
         resourceConfig.register(new LobbyExceptionMapper());
-        resourceConfig.register(new JoueurDejaDansLobbyExceptionMapper());
+        resourceConfig.register(new JoueurDejaDansAutreLobbyExceptionMapper());
     }
 }
