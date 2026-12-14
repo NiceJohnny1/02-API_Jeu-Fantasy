@@ -11,16 +11,7 @@ public class Lobby {
     private ArrayList<JoueurDansLobby> listeJoueurs;
     private static final int MAX_JOUEURS_POSSIBLES = 4;
 
-    public Lobby(IdLobby id, EtatsLobby etat, ArrayList<JoueurDansLobby> listeJoueurs, LobbyRepository lobbyRepository) {
-        for (JoueurDansLobby j : listeJoueurs) {
-
-            List<Lobby> lobbysJoueur = lobbyRepository.fetchByIdJoueurDansLobbys(j.getId());
-
-            if (!lobbysJoueur.isEmpty()) {
-                throw new JoueurDejaDansLobbyException("Un joueur est déjà membre d'un lobby");
-            }
-        }
-
+    public Lobby(IdLobby id, EtatsLobby etat, ArrayList<JoueurDansLobby> listeJoueurs) {
         this.id = id;
         this.etat = etat;
         this.listeJoueurs = listeJoueurs;
