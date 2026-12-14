@@ -1,6 +1,8 @@
 package Lobby.domain;
 
 import Lobby.domain.Exception.JoueurDejaDansLobbyException;
+import Lobby.domain.Exception.LobbyPleinException;
+import Lobby.domain.Exception.PartieDejaLanceeException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,5 +39,31 @@ public class Lobby {
 
     public int getAvalaibleSeats() {
         return MAX_JOUEURS_POSSIBLES - listeJoueurs.size();
+    }
+
+    public void ajouterJoueur(JoueurDansLobby joueur) {
+        if (!etat.equals(EtatsLobby.OPEN)) {
+            throw new PartieDejaLanceeException(id);
+        }
+
+        if (listeJoueurs.contains(joueur)) {
+            throw new JoueurDejaDansLobbyException(joueur.getId(), id);
+        }
+
+        if (getAvalaibleSeats() == 0) {
+            throw new LobbyPleinException(joueur.getId(), id);
+        }
+
+        listeJoueurs.add(joueur);
+    }
+
+    @Override
+    public boolean equals(Object autre) {
+        return autre instanceof Lobby lobby && id.equals(lobby.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
     }
 }

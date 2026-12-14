@@ -10,9 +10,9 @@ import jakarta.ws.rs.ext.Provider;
 public class JoueurDejaDansLobbyExceptionMapper implements ExceptionMapper<JoueurDejaDansLobbyException> {
     @Override
     public Response toResponse(JoueurDejaDansLobbyException exception) {
-        return Response.status(CodesErreursApi.ALREADY_IN_LOBBY.getNumero())
+        return Response.status(CodesErreursApi.ALREADY_MEMBER.getNumero())
                 .type(MediaType.TEXT_PLAIN)
-                .entity(new ExceptionOutput(CodesErreursApi.ALREADY_IN_LOBBY.name(), exception.getMessage()))
+                .entity(new ExceptionOutput(CodesErreursApi.ALREADY_MEMBER.name(), exception.getMessage()))
                 .build();
     }
 }

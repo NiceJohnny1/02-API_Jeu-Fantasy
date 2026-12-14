@@ -16,4 +16,14 @@ public class HerosDeJoueur {
     public NomHeros getNom() {
         return this.nom;
     }
+
+    @Override
+    public boolean equals(Object autre) {
+        return autre instanceof HerosDeJoueur heros && id.equals(heros.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }

@@ -1,8 +1,6 @@
 package Lobby.api;
 
-import Lobby.application.CreateLobbyCommand;
-import Lobby.application.CreateLobbyUseCase;
-import Lobby.application.LobbyOutput;
+import Lobby.application.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -17,10 +15,11 @@ import java.net.URI;
 @Produces(MediaType.APPLICATION_JSON)
 public class LobbyResource {
     private final CreateLobbyUseCase createLobbyUseCase;
+    private final JoinLobbyUseCase joinLobbyUseCase;
 
-
-    public LobbyResource(CreateLobbyUseCase createLobbyUseCase) {
+    public LobbyResource(CreateLobbyUseCase createLobbyUseCase, JoinLobbyUseCase joinLobbyUseCase) {
         this.createLobbyUseCase = createLobbyUseCase;
+        this.joinLobbyUseCase = joinLobbyUseCase;
     }
 
     @POST
@@ -32,6 +31,23 @@ public class LobbyResource {
         CreateLobbyCommand command = new CreateLobbyCommand(idJoueur, pseudonymeJoueur);
 
         LobbyOutput lobby = createLobbyUseCase.execute(command);
+
+        URI location = uriInfo.getAbsolutePathBuilder().path(lobby.id()).build();
+
+        return Response.created(location).build();
+    }
+
+    @POST
+    @Path("{lobbyId}/players")
+    public Response joinLobby(
+            @HeaderParam("IdJoueur") @NotNull String idJoueur,
+            @HeaderParam("Pseudonyme") @NotNull String pseudonymeJoueur,
+            @PathParam("lobbyId") String idLobby,
+            @Context UriInfo uriInfo
+    ) {
+        JoinLobbyCommand command = new JoinLobbyCommand(idJoueur, pseudonymeJoueur, idLobby);
+
+        LobbyOutput lobby = joinLobbyUseCase.execute(command);
 
         URI location = uriInfo.getAbsolutePathBuilder().path(lobby.id()).build();
 
