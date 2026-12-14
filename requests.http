@@ -1,0 +1,13 @@
+POST http://localhost:8080/lobbies
+IdJoueur: f81d4fae-7dec-11d0-a765-00a0c91e6bf6
+Pseudonyme: Gandalf
+
+> {%
+    const location = response.headers.valueOf("Location");
+    client.global.set("lobbyId", location.substring(location.lastIndexOf("/") + 1));
+%}
+
+###
+POST http://localhost:8080/lobbies/{{lobbyId}}/players
+IdJoueur: e58ed763-928c-4155-bee9-fdbaaadc15f3
+Pseudonyme: Sauron
