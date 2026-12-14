@@ -1,6 +1,6 @@
 package Lobby.domain.Exception;
 
-public abstract class JoueurDansLobbyException extends RuntimeException {
+public abstract class JoueurDansLobbyException extends LobbyException {
     public JoueurDansLobbyException() {
         this("Joueur dans lobby invalide");
     }

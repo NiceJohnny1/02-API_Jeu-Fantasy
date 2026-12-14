@@ -1,0 +1,30 @@
+package Lobby;
+
+import Lobby.api.JoueurDejaDansLobbyExceptionMapper;
+import Lobby.api.LobbyExceptionMapper;
+import Lobby.api.LobbyResource;
+import Lobby.application.CreateLobbyUseCase;
+import Lobby.application.LobbyOutputMapper;
+import Lobby.domain.LobbyRepository;
+import Lobby.infrastructure.InMemoryLobbyRepository;
+import Lobby.infrastructure.LobbyPersistenceMapper;
+import org.glassfish.jersey.server.ResourceConfig;
+
+public class LobbyInstaller {
+    private final LobbyRepository lobbyRerpository;
+
+    public LobbyInstaller() {
+        this.lobbyRerpository = new InMemoryLobbyRepository(new LobbyPersistenceMapper());
+    }
+
+    public void install(ResourceConfig resourceConfig) {
+        LobbyOutputMapper outputMapper = new LobbyOutputMapper();
+
+        CreateLobbyUseCase createLobbyUseCase = new CreateLobbyUseCase(lobbyRerpository, outputMapper);
+
+        resourceConfig.register(new LobbyResource(createLobbyUseCase));
+
+        resourceConfig.register(new LobbyExceptionMapper());
+        resourceConfig.register(new JoueurDejaDansLobbyExceptionMapper());
+    }
+}
