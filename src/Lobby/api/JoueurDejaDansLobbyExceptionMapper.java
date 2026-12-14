@@ -8,13 +8,11 @@ import jakarta.ws.rs.ext.Provider;
 
 @Provider
 public class JoueurDejaDansLobbyExceptionMapper implements ExceptionMapper<JoueurDejaDansLobbyException> {
-    private static final int ALREADY_IN_LOBBY = 409;
-
     @Override
     public Response toResponse(JoueurDejaDansLobbyException exception) {
-        return Response.status(ALREADY_IN_LOBBY)
+        return Response.status(CodesErreursApi.ALREADY_IN_LOBBY.getNumero())
                 .type(MediaType.TEXT_PLAIN)
-                .entity(exception.getMessage())
+                .entity(new ExceptionOutput(CodesErreursApi.ALREADY_IN_LOBBY.name(), exception.getMessage()))
                 .build();
     }
 }
