@@ -5,6 +5,7 @@ import player.domain.exception.PlayerNotFoundException;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class InMemoryPlayerRepository implements PlayerRepository {
@@ -25,8 +26,8 @@ public class InMemoryPlayerRepository implements PlayerRepository {
 
     @Override
     public boolean isUsed(Email email, Pseudonyme pseudonyme) {
-        Objects.requireNonNull(email, "email must not be null");
-        Objects.requireNonNull(pseudonyme, "pseudonyme must not be null");
+        Objects.requireNonNull(email, "email ne peut pas être null");
+        Objects.requireNonNull(pseudonyme, "pseudonyme ne peut pas être null");
 
         return players.values().stream().anyMatch(model ->
                 email.getValue().equalsIgnoreCase(model.email())
@@ -35,8 +36,18 @@ public class InMemoryPlayerRepository implements PlayerRepository {
     }
 
     @Override
+    public Optional<Player> findByEmail(Email email) {
+        Objects.requireNonNull(email, "email ne peut pas être null");
+
+        return players.values().stream()
+                .filter(model -> email.getValue().equalsIgnoreCase(model.email()))
+                .findFirst()
+                .map(persistenceMapper::toDomain);
+    }
+
+    @Override
     public Player fetchById(PlayerId id){
-        PlayerPersistenceModel model = players.get(id.toString());
+        PlayerPersistenceModel model = players.get(id.getValue().toString());
         if (model == null){
             throw new PlayerNotFoundException(id + "pas trouvé");
         }

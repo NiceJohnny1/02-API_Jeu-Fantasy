@@ -3,6 +3,7 @@ package config;
 import Lobby.LobbyInstaller;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.ServerProperties;
+import player.PlayerInstaller;
 
 public final class ApplicationContext {
 
@@ -14,13 +15,7 @@ public final class ApplicationContext {
 
         new LobbyInstaller().install(resourceConfig);
 
-        /*
-        HerosInstaller herosInstaller = new HerosInstaller();
-        herosInstaller.install(resourceConfig);
-
-        new ReservationInstaller(herosInstaller.getHerosScheduleUseCase())
-                .install(resourceConfig);
-         */
+        new PlayerInstaller().install(resourceConfig);
 
         return resourceConfig;
     }
