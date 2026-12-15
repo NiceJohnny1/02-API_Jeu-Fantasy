@@ -1,12 +1,18 @@
 package Lobby.domain;
 
 public class HerosDeJoueur {
+    private IdJoueur idJoueur;
     private IdHeros id;
     private NomHeros nom;
 
-    public HerosDeJoueur(IdHeros id, NomHeros nom) {
+    public HerosDeJoueur(IdJoueur idJoueur, IdHeros id, NomHeros nom) {
+        this.idJoueur = idJoueur;
         this.id = id;
         this.nom = nom;
+    }
+
+    public IdJoueur getIdJoueur() {
+        return this.idJoueur;
     }
 
     public IdHeros getId() {

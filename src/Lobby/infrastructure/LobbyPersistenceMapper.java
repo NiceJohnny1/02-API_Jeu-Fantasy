@@ -33,11 +33,13 @@ public class LobbyPersistenceMapper {
         for (JoueurDansLobbyPersistenceModel j : model.listeJoueurs().values()) {
             HerosDeJoueur heros = null;
 
+            IdJoueur idJoueur = new IdJoueur(j.id());
+
             if (j.heros() != null) {
-                heros = new HerosDeJoueur(new IdHeros(j.heros().id()), new NomHeros(j.heros().nom()));
+                heros = new HerosDeJoueur(idJoueur, new IdHeros(j.heros().id()), new NomHeros(j.heros().nom()));
             }
 
-            listeJoueurs.add(new JoueurDansLobby(new IdJoueur(j.id()), new PseudonymeJoueur(j.pseudonyme()), heros));
+            listeJoueurs.add(new JoueurDansLobby(idJoueur, new PseudonymeJoueur(j.pseudonyme()), heros));
         }
 
         return new Lobby(

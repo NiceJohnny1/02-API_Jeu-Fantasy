@@ -8,4 +8,6 @@ public interface LobbyRepository {
     Lobby fetchById(IdLobby idLobby);
 
     List<Lobby> fetchByIdJoueurDansLobbys(IdJoueur idJoueur);
+
+    List<Lobby> fetchByIdHerosDansLobbysDemarres(IdHeros idHeros);
 }

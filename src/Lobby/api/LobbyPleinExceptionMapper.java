@@ -8,11 +8,13 @@ import jakarta.ws.rs.ext.Provider;
 
 @Provider
 public class LobbyPleinExceptionMapper implements ExceptionMapper<LobbyPleinException> {
+    private static final int LOBBY_FULL = 409;
+
     @Override
     public Response toResponse(LobbyPleinException exception) {
-        return Response.status(CodesErreursApi.LOBBY_FULL.getNumero())
+        return Response.status(LOBBY_FULL)
                 .type(MediaType.TEXT_PLAIN)
-                .entity(new ExceptionOutput(CodesErreursApi.LOBBY_FULL.name(), exception.getMessage()))
+                .entity(exception.getMessage())
                 .build();
     }
 }
