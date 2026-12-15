@@ -1,8 +1,6 @@
 package Lobby.domain;
 
-import Lobby.domain.Exception.JoueurDejaDansLobbyException;
-import Lobby.domain.Exception.LobbyPleinException;
-import Lobby.domain.Exception.PartieDejaLanceeException;
+import Lobby.domain.Exception.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +53,24 @@ public class Lobby {
         }
 
         listeJoueurs.add(joueur);
+    }
+
+    public void assignerHerosAJoueur(JoueurDansLobby joueur, HerosDeJoueur heros) {
+        if (!etat.equals(EtatsLobby.OPEN)) {
+            throw new PartieDejaLanceeException(id);
+        }
+
+        if (!joueur.getId().equals(heros.getIdJoueur())) {
+            throw new SelectionAutreJoueurException();
+        }
+
+        if (!listeJoueurs.contains(joueur)) {
+            throw new JoueurPasMembreLobbyException(joueur.getId(), id);
+        }
+
+        int indexJoueur = listeJoueurs.indexOf(joueur);
+
+        listeJoueurs.get(indexJoueur).assignerHeros(heros);
     }
 
     @Override

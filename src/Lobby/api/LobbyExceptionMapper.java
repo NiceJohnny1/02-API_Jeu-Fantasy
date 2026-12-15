@@ -8,11 +8,13 @@ import jakarta.ws.rs.ext.Provider;
 
 @Provider
 public class LobbyExceptionMapper implements ExceptionMapper<LobbyException> {
+    private static final int UNPROCESSABLE_CONTENT= 422;
+
     @Override
     public Response toResponse(LobbyException exception) {
-        return Response.status(CodesErreursApi.UNPROCESSABLE_CONTENT.getNumero())
+        return Response.status(UNPROCESSABLE_CONTENT)
                 .type(MediaType.TEXT_PLAIN)
-                .entity(new ExceptionOutput(CodesErreursApi.UNPROCESSABLE_CONTENT.name(), exception.getMessage()))
+                .entity(exception.getMessage())
                 .build();
     }
 }

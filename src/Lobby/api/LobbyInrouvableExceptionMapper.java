@@ -8,11 +8,13 @@ import jakarta.ws.rs.ext.Provider;
 
 @Provider
 public class LobbyInrouvableExceptionMapper implements ExceptionMapper<LobbyIntrouvableException>  {
+    private static final int LOBBY_NOT_FOUND = 404;
+
     @Override
     public Response toResponse(LobbyIntrouvableException exception) {
-        return Response.status(CodesErreursApi.LOBBY_NOT_FOUND.getNumero())
+        return Response.status(LOBBY_NOT_FOUND)
                 .type(MediaType.TEXT_PLAIN)
-                .entity(new ExceptionOutput(CodesErreursApi.LOBBY_NOT_FOUND.name(), exception.getMessage()))
+                .entity(exception.getMessage())
                 .build();
     }
 }

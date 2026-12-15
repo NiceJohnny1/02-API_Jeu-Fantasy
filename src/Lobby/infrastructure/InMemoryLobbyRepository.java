@@ -1,10 +1,7 @@
 package Lobby.infrastructure;
 
+import Lobby.domain.*;
 import Lobby.domain.Exception.LobbyIntrouvableException;
-import Lobby.domain.IdJoueur;
-import Lobby.domain.IdLobby;
-import Lobby.domain.Lobby;
-import Lobby.domain.LobbyRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,5 +46,22 @@ public class InMemoryLobbyRepository implements LobbyRepository {
         }
 
         return lobbysAvecJoueur;
+    }
+
+    @Override
+    public List<Lobby> fetchByIdHerosDansLobbysDemarres(IdHeros idHeros) {
+        List<Lobby> lobbysAvecHeros = new ArrayList<>();
+
+        for (LobbyPersistenceModel m : lobbys.values()) {
+            if (!m.etat().equals(EtatsLobby.OPEN.name())) {
+                for (JoueurDansLobbyPersistenceModel mj : m.listeJoueurs().values()) {
+                    if (mj.heros().id().equals(idHeros.valeur())) {
+                        lobbysAvecHeros.add(persistenceMapper.toDomain(m));
+                    }
+                }
+            }
+        }
+
+        return lobbysAvecHeros;
     }
 }

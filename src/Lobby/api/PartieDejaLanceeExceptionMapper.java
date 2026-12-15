@@ -8,11 +8,13 @@ import jakarta.ws.rs.ext.Provider;
 
 @Provider
 public class PartieDejaLanceeExceptionMapper implements ExceptionMapper<PartieDejaLanceeException> {
+    private static final int GAME_ALREADY_STARTED = 409;
+
     @Override
     public Response toResponse(PartieDejaLanceeException exception) {
-        return Response.status(CodesErreursApi.GAME_ALREADY_STARTED.getNumero())
+        return Response.status(GAME_ALREADY_STARTED)
                 .type(MediaType.TEXT_PLAIN)
-                .entity(new ExceptionOutput(CodesErreursApi.GAME_ALREADY_STARTED.name(), exception.getMessage()))
+                .entity(exception.getMessage())
                 .build();
     }
 }

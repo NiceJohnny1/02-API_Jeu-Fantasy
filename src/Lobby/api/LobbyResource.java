@@ -1,6 +1,8 @@
 package Lobby.api;
 
+import Lobby.api.dto.SelectHeroRequest;
 import Lobby.application.*;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -16,10 +18,22 @@ import java.net.URI;
 public class LobbyResource {
     private final CreateLobbyUseCase createLobbyUseCase;
     private final JoinLobbyUseCase joinLobbyUseCase;
+    private final SelectHeroRequestMapper selectHeroRequestMapper;
+    private final SelectHeroUseCase selectHeroUseCase;
+    private final LobbyResponseMapper lobbyResponseMapper;
 
-    public LobbyResource(CreateLobbyUseCase createLobbyUseCase, JoinLobbyUseCase joinLobbyUseCase) {
+    public LobbyResource(
+            CreateLobbyUseCase createLobbyUseCase,
+            JoinLobbyUseCase joinLobbyUseCase,
+            SelectHeroRequestMapper selectHeroRequestMapper,
+            SelectHeroUseCase selectHeroUseCase,
+            LobbyResponseMapper lobbyResponseMapper
+    ) {
         this.createLobbyUseCase = createLobbyUseCase;
         this.joinLobbyUseCase = joinLobbyUseCase;
+        this.selectHeroRequestMapper = selectHeroRequestMapper;
+        this.selectHeroUseCase = selectHeroUseCase;
+        this.lobbyResponseMapper = lobbyResponseMapper;
     }
 
     @POST
@@ -52,5 +66,27 @@ public class LobbyResource {
         URI location = uriInfo.getAbsolutePathBuilder().path(lobby.id()).build();
 
         return Response.created(location).build();
+    }
+
+    @PUT
+    @Path("{lobbyId}/players/players/{playerId}/hero")
+    public Response selectHero(
+            @HeaderParam("IdJoueur") @NotNull String idJoueurInitiateur,
+            @HeaderParam("Pseudonyme") @NotNull String pseudonymeJoueur,
+            @PathParam("lobbyId") String idLobby,
+            @PathParam("playerId") String idJoueurReceveur,
+            @NotNull @Valid SelectHeroRequest request
+            ) {
+        SelectHeroCommand command = selectHeroRequestMapper.toCommand(
+                idJoueurInitiateur,
+                pseudonymeJoueur,
+                idLobby,
+                idJoueurReceveur,
+                request
+        );
+
+        LobbyOutput lobby = selectHeroUseCase.execute(command);
+
+        return Response.ok(lobbyResponseMapper.toResponse(lobby)).build();
     }
 }

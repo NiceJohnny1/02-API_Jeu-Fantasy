@@ -24,6 +24,10 @@ public class JoueurDansLobby {
         return herosSelectionne;
     }
 
+    public void assignerHeros(HerosDeJoueur heros) {
+        this.herosSelectionne = heros;
+    }
+
     @Override
     public boolean equals(Object autre) {
         return autre instanceof JoueurDansLobby joueur && id.equals(joueur.getId());
