@@ -4,6 +4,7 @@ import Lobby.LobbyInstaller;
 import Personnage.HerosInstaller;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.ServerProperties;
+import player.PlayerInstaller;
 
 public final class ApplicationContext {
 
@@ -17,6 +18,8 @@ public final class ApplicationContext {
         herosInstaller.install(resourceConfig);
 
         new LobbyInstaller(herosInstaller.getHerosInfosUseCase()).install(resourceConfig);
+
+        new PlayerInstaller().install(resourceConfig);
 
         return resourceConfig;
     }
